@@ -1,6 +1,9 @@
 <script>
   import { onMount } from 'svelte';
   import 'leaflet/dist/leaflet.css';
+  import iconUrl from 'leaflet/dist/images/marker-icon.png';
+  import iconRetinaUrl from 'leaflet/dist/images/marker-icon-2x.png';
+  import shadowUrl from 'leaflet/dist/images/marker-shadow.png';
 
   // Mapa OSM con marcador y círculo de geocerca. Si se pasa onPick, el clic en el mapa elige coordenadas.
   let { lat = null, lng = null, radio = 150, onPick = null, alto = '260px' } = $props();
@@ -19,6 +22,7 @@
 
   onMount(async () => {
     L = (await import('leaflet')).default;
+    L.Icon.Default.mergeOptions({ iconUrl, iconRetinaUrl, shadowUrl });
     mapa = L.map(el).setView([28.6353, -106.0889], 12); // Chihuahua, Chih.
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
