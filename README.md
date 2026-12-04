@@ -2,7 +2,7 @@
 
 Sistema de gestión de servicio técnico en campo. El **coordinador** crea y da seguimiento a órdenes de servicio desde un panel web; el **técnico** las atiende desde una app Android, registra su llegada por GPS (geocerca de 150 m), toma fotos antes/después y cierra la orden. El cliente recibe un reporte por correo.
 
-- Panel web (producción): _URL de Vercel — se llena al desplegar_
+- Panel web (producción): https://camposerv-tau.vercel.app
 - APK firmado: pestaña **Releases** de este repositorio
 - Video de demostración: _enlace — se llena al grabarlo_
 
