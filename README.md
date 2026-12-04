@@ -43,7 +43,7 @@ flowchart LR
 
 ## Historias de usuario implementadas
 
-Inicio de sesión por rol; CRUD de plantas con geocodificación (Nominatim), mapa y radio de geocerca; creación de órdenes con pronóstico (Open-Meteo, alerta por calor > 38 °C o helada); tablero con estados de color y actualización en tiempo real; detalle de orden con fotos; cancelación con motivo; envío de reporte por correo con estado y reintento; app del técnico con lista de órdenes (pull-to-refresh), registro de llegada habilitado a ≤ 150 m con distancia en vivo, fotos comprimidas antes/después, notas y cierre; mensajes claros ante falta de red o permisos.
+Inicio de sesión por rol; CRUD de plantas con geocodificación (Nominatim), mapa y radio de geocerca; creación de órdenes con pronóstico (Open-Meteo, alerta por calor > 38 °C o helada); tablero en forma de tabla con estados de color y actualización en tiempo real (Supabase Realtime); detalle de orden con fotos; cancelación con motivo; envío de reporte por correo con estado y reintento; app del técnico con lista de órdenes abiertas (pull-to-refresh), clima y mapa con la geocerca y la posición del técnico (HU-12 opcional), registro de llegada habilitado a ≤ 150 m con distancia en vivo, fotos comprimidas antes/después, notas y cierre; mensajes claros ante falta de red o permisos.
 
 ## Variables de entorno (solo nombres)
 

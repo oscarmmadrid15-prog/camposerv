@@ -244,6 +244,8 @@ class _OrdenDetalleScreenState extends State<OrdenDetalleScreen> {
           Text('Programada: ${fechaTexto(o['fecha_programada'] as String)}'),
           const SizedBox(height: 8),
           Text(o['descripcion'] as String),
+          const SizedBox(height: 8),
+          _clima(o),
           const SizedBox(height: 12),
           SizedBox(height: 200, child: _mapa()),
           const SizedBox(height: 16),
@@ -272,6 +274,16 @@ class _OrdenDetalleScreenState extends State<OrdenDetalleScreen> {
         ],
       ),
     );
+  }
+
+  Widget _clima(Map<String, dynamic> o) {
+    final p = o['pronostico'];
+    if (p is Map && p['disponible'] == true) {
+      return Text(
+        'Clima (${p['fecha']}): ${p['tmin']} a ${p['tmax']} °C, lluvia ${p['lluvia'] ?? '—'} %',
+      );
+    }
+    return const Text('Clima: pronóstico no disponible');
   }
 
   Widget _mapa() {

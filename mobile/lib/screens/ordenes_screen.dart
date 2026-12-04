@@ -58,7 +58,9 @@ class _OrdenesScreenState extends State<OrdenesScreen> {
           .select('id, folio, estado, descripcion, fecha_programada, planta:plantas(nombre, cliente, direccion)')
           .order('fecha_programada', ascending: true);
       setState(() {
-        _ordenes = List<Map<String, dynamic>>.from(data);
+        _ordenes = List<Map<String, dynamic>>.from(data)
+            .where((o) => o['estado'] == 'ASIGNADA' || o['estado'] == 'EN_SITIO')
+            .toList();
         _error = null;
         _cargando = false;
       });

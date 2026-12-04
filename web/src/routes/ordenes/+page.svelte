@@ -1,5 +1,6 @@
 <script>
   import { onMount, onDestroy } from 'svelte';
+  import { goto } from '$app/navigation';
   import { supabase } from '$lib/supabase.js';
   import { ESTADOS } from '$lib/estados.js';
   import { folio, fechaHora } from '$lib/formato.js';
@@ -52,23 +53,32 @@
 {:else if !visibles.length}
   <p class="card text-slate-600">No hay órdenes en esta vista.</p>
 {:else}
-  <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-    {#each visibles as o (o.id)}
-      <a href="/ordenes/{o.id}" class="card block hover:border-blue-400">
-        <div class="mb-2 flex items-center justify-between">
-          <span class="font-mono text-sm font-semibold">{folio(o.folio)}</span>
-          <span class="badge {ESTADOS[o.estado].clase}">{ESTADOS[o.estado].texto}</span>
-        </div>
-        <p class="font-medium">{o.planta?.nombre}</p>
-        <p class="text-sm text-slate-600">{o.planta?.cliente}</p>
-        <p class="mt-2 line-clamp-2 text-sm">{o.descripcion}</p>
-        <p class="mt-2 text-xs text-slate-500">Técnico: {o.tecnico?.nombre} · {fechaHora(o.fecha_programada)}</p>
-        {#if o.estado === 'COMPLETADA'}
-          <p class="mt-1 text-xs {o.reporte_enviado_en ? 'text-green-700' : 'text-amber-700'}">
-            {o.reporte_enviado_en ? 'Reporte enviado' : 'Reporte pendiente de enviar'}
-          </p>
-        {/if}
-      </a>
-    {/each}
+  <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+        <tr>
+          <th class="px-4 py-3">Folio</th>
+          <th class="px-4 py-3">Planta</th>
+          <th class="px-4 py-3">Técnico</th>
+          <th class="px-4 py-3">Fecha</th>
+          <th class="px-4 py-3">Estado</th>
+          <th class="px-4 py-3">Reporte</th>
+        </tr>
+      </thead>
+      <tbody>
+        {#each visibles as o (o.id)}
+          <tr class="cursor-pointer border-t border-slate-100 hover:bg-slate-50" onclick={() => goto('/ordenes/' + o.id)}>
+            <td class="px-4 py-3 font-mono font-semibold"><a href="/ordenes/{o.id}">{folio(o.folio)}</a></td>
+            <td class="px-4 py-3">{o.planta?.nombre}<div class="text-xs text-slate-500">{o.planta?.cliente}</div></td>
+            <td class="px-4 py-3">{o.tecnico?.nombre}</td>
+            <td class="px-4 py-3">{fechaHora(o.fecha_programada)}</td>
+            <td class="px-4 py-3"><span class="badge {ESTADOS[o.estado].clase}">{ESTADOS[o.estado].texto}</span></td>
+            <td class="px-4 py-3 text-xs {o.reporte_enviado_en ? 'text-green-700' : 'text-slate-500'}">
+              {o.estado === 'COMPLETADA' ? (o.reporte_enviado_en ? 'Enviado' : 'Pendiente') : '—'}
+            </td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
   </div>
 {/if}
