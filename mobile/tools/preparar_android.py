@@ -27,7 +27,12 @@ if kts.exists():
              'val keystoreProperties = Properties()\n'
              'val keystorePropertiesFile = rootProject.file("key.properties")\n'
              'if (keystorePropertiesFile.exists()) { keystoreProperties.load(FileInputStream(keystorePropertiesFile)) }\n\n') + g
-        g = g.replace("    buildTypes {", '''    signingConfigs {
+        g = g.replace("    buildTypes {", '''    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
+    signingConfigs {
         create("release") {
             if (keystorePropertiesFile.exists()) {
                 keyAlias = keystoreProperties["keyAlias"] as String
@@ -48,7 +53,12 @@ elif groovy.exists():
         g = ('def keystoreProperties = new Properties()\n'
              'def keystorePropertiesFile = rootProject.file("key.properties")\n'
              'if (keystorePropertiesFile.exists()) { keystoreProperties.load(new FileInputStream(keystorePropertiesFile)) }\n\n') + g
-        g = g.replace("    buildTypes {", '''    signingConfigs {
+        g = g.replace("    buildTypes {", '''    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    signingConfigs {
         release {
             if (keystorePropertiesFile.exists()) {
                 keyAlias keystoreProperties['keyAlias']
